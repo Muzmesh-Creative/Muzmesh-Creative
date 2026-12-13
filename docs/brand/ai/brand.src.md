@@ -185,17 +185,16 @@ Approved 10 Dec 2026. The lit curve becomes a **horizon**, and the signatures we
 - Editable sources are the `.html` files beside each reference; `horizon.py` and `paper.py` regenerate them.
 - Profile files already approved (copper curtain banners) stay in use until someone asks for new ones.
 
-### Identity in motion · 10-second intro
+### The Workbench · assembly intro
 
-On 13 Dec 2026 the studio selected a combination of the type study and the nine-tile brand grid for the MuzMesh intro. The [current film](https://muzmesh-sunrise-intro.vercel.app/) is a draft. The selection covers the direction only.
+The studio selected the Workbench storyboard on 13 Dec 2026. This direction replaces the earlier grid montage for this film. The [review page](https://muzmesh-sunrise-intro.vercel.app/) holds the 14-second storyboard cut and a 10-second edit. The renders are drafts.
 
-- **0–2 seconds.** The signal square becomes a typing cursor. Set the name in JetBrains Mono, then cut between Inter Tight weights and italic. Keep the film free of sales copy.
-- **2–4 seconds.** Move into the first lowercase m. Use fine construction guides and signal squares at its anchor points, then pull back to the original bone SVG wordmark with its exact spacing.
-- **4–6 seconds.** Reveal three rows of three tiles around the wordmark. Pair a card and cap with a type specimen, the letter study and laptop with the wordmark, then show the palette, stationery and phone. Use the existing black, bone, signal and ash swatches.
-- **6–8 seconds.** Match the position of the wordmark across material changes. Keep the print texture, side light and neutral shadows in the product photography. Use the ink wordmark on paper. Compose the screen designs separately from the blank mockups.
-- **8–10 seconds.** Pull back from the digital layouts and settle the unchanged wordmark above the Sunrise edge. Keep copper light on the horizon and off the letters.
+- **0–1.5 seconds.** Fade the dotted workbench outwards from the centre of a black field. Set BRIEF RECEIVED in JetBrains Mono with a signal square. Start with quiet room tone and one tick.
+- **1.5–5 seconds.** Slide individual samples in from the edges, with a short deceleration and a click on each landing. Use a bone swatch, an Inter Tight Aa, a layout grid, a detail of the original m and a monochrome grain sample. Keep each mono tag with its sample.
+- **5–8 seconds.** Draw a dashed signal-orange thread between the samples. Tighten it and gather the pieces in the centre. Let the clicks accelerate into a single hit.
+- **8–14 seconds.** Hold the unchanged bone wordmark on black. Bring in “AI-assisted,” muted, then “built on brand” in bone with a signal full stop. Let the chord recede, hold in silence and fade to black.
 
-The cursor, type studies, construction marks and grid belong to this intro. Retain the normal logo rules everywhere else. The generated product scenes are mockups only. Use the exact wordmark paths for the imprints. Studio references in `docs/assets/brand/` include `identity-in-motion.cjs`, `identity-materials@2x.png` and the earlier `type-to-identity.mp4` study.
+Keep this intro flat and unlit. Leave out Horizon, the lit curve and copper curtain, including in the samples and sign-off. The dashed thread comes from the existing system. The construction detail, texture patch, timing and orange punctuation apply only to this film. The standard logo, typography, palette and other uses of Horizon are unchanged. Source and reference frames live in `docs/assets/brand/workbench.cjs` and `docs/assets/brand/workbench@2x.png`.
 
 ### How the brand evolves
 
