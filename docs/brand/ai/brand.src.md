@@ -185,6 +185,17 @@ Approved 10 Dec 2026. The lit curve becomes a **horizon**, and the signatures we
 - Editable sources are the `.html` files beside each reference; `horizon.py` and `paper.py` regenerate them.
 - Profile files already approved (copper curtain banners) stay in use until someone asks for new ones.
 
+### The Workbench · assembly intro
+
+The studio selected the Workbench storyboard on 13 Dec 2026. This direction replaces the earlier grid montage for this film. The [review page](https://muzmesh-sunrise-intro.vercel.app/) holds the 14-second storyboard cut and a 10-second edit. The renders are drafts.
+
+- **0–1.5 seconds.** Fade the dotted workbench outwards from the centre of a black field. Set BRIEF RECEIVED in JetBrains Mono with a signal square. Start with quiet room tone and one tick.
+- **1.5–5 seconds.** Slide individual samples in from the edges, with a short deceleration and a click on each landing. Use a bone swatch, an Inter Tight Aa, a layout grid, a detail of the original m and a monochrome grain sample. Keep each mono tag with its sample.
+- **5–8 seconds.** Draw a dashed signal-orange thread between the samples. Tighten it and gather the pieces in the centre. Let the clicks accelerate into a single hit.
+- **8–14 seconds.** Hold the unchanged bone wordmark on black. Bring in “AI-assisted,” muted, then “built on brand” in bone with a signal full stop. Let the chord recede, hold in silence and fade to black.
+
+Keep this intro flat and unlit. Leave out Horizon, the lit curve and copper curtain, including in the samples and sign-off. The dashed thread comes from the existing system. The construction detail, texture patch, timing and orange punctuation apply only to this film. The standard logo, typography, palette and other uses of Horizon are unchanged. Source and reference frames live in `docs/assets/brand/workbench.cjs` and `docs/assets/brand/workbench@2x.png`.
+
 ### How the brand evolves
 
 1. **Spot** something new that works.
