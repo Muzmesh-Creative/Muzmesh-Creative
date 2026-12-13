@@ -51,7 +51,8 @@ const black = "#000000",
   paper = "#F3F0E8";
 const cache = new Map();
 function scene(w, h) {
-  const c = createCanvas(w, h),
+  const c = createCanvas(w, h);
+  let fan,
     g = c.getContext("2d");
   function box(x, y, a, b, col) {
     g.fillStyle = col;
@@ -166,7 +167,8 @@ function scene(w, h) {
     for (let y of [-1132, -876, 0]) line(-1800, y, 3500, y, graph, stroke);
     g.strokeStyle = bone;
     g.lineWidth = stroke;
-    g.stroke(parts[0]);
+    if (p > 0.001)
+      g.stroke(p >= 1 ? parts[0] : new Path2D(parts[0]).trim(0, p));
     for (let [x, y, u, v] of [
       [710, -1132, 597, -1132],
       [710, -1132, 825, -1132],
@@ -182,7 +184,12 @@ function scene(w, h) {
       g.fill();
     }
     anchors.forEach(([x, y], i) => {
-      if (p >= i / anchors.length) square(x, y, 14 / s);
+      let grow = ease(
+        p,
+        (0.8 * i) / anchors.length,
+        (0.8 * i) / anchors.length + 0.18,
+      );
+      if (grow > 0) square(x, y, (14 * grow) / s);
     });
   }
   const grain = createCanvas(580, 448),
@@ -209,27 +216,113 @@ function scene(w, h) {
     }
   }
   gr.putImageData(im, 0, 0);
-  const dots = [];
-  for (let y = -18; y <= 18; y++)
-    for (let x = -31; x <= 31; x++) {
-      let X = 32 * x,
-        Y = 32 * y,
-        d = Math.hypot(X, Y);
-      dots.push([X + 960, Y + 540, d]);
-    }
-  function bench(t) {
+  // Offset the table behind the samples, preserving depth as the lens moves.
+  function bench(t, camera) {
+    const [cx, cy, z, rotation] = camera;
+    let mag = 1 + 0.28 * (z - 1);
+    const xx = (960 - cx) * 0.25 * mag,
+      yy = (540 - cy) * 0.25 * mag;
+    let spacing = 32 * mag;
     g.fillStyle = bone;
-    for (let [x, y, d] of dots) {
-      let p =
-        ease(t, 0.04 + d * 0.00083, 0.59 + d * 0.00083) *
-        (1 - ease(t, 7.36 - d * 0.00037, 8.18 - d * 0.00037));
-      if (p < 0.002) continue;
-      g.globalAlpha = p * (0.36 - 0.2 * (d / 1180) ** 2);
-      g.beginPath();
-      g.arc(x, y, 2.25 * p, 0, tau);
-      g.fill();
-    }
+    let a = 1 - ease(t, 7.24, 8.07);
+    for (let i = -34; i <= 34; i++)
+      for (let j = -22; j <= 22; j++) {
+        let x = 960 + xx + spacing * (i - j * 0.24 * rotation),
+          y = 540 + yy + spacing * (j + i * 0.24 * rotation);
+        if (x < -8 || y < -8 || x > 1928 || y > 1088) continue;
+        let d = Math.hypot(x - 960, y - 540),
+          phase = t - 0.0008 * d;
+        let bloom = exp(-(((phase - 0.31) / 0.126) ** 2));
+        let q = ease(phase, 0.012, 0.44) * a;
+        if (q < 0.002) continue;
+        g.globalAlpha =
+          q * (0.29 + 0.38 * bloom) * (1 - 0.54 * (d / 1180) ** 2);
+        let r = mag ** 0.48 * (1.95 + 2.2 * bloom);
+        g.beginPath();
+        g.arc(x, y, r, 0, tau);
+        g.fill();
+      }
     g.globalAlpha = 1;
+  }
+  // Continuous pan, zoom and roll. Tangents on either side of a key match.
+  const keys = [
+    [0, 960, 540, 1.65, 0],
+    [0.93, 960, 540, 1.05, 0],
+    [1.37, 608, 440, 1.56, -0.022],
+    [1.92, 364, 407, 2.43, 0.06],
+    [2.17, 416, 443, 2.23, 0.038],
+    [2.61, 593, 620, 2.07, -0.034],
+    [2.84, 683, 604, 1.93, -0.026],
+    [3.26, 935, 430, 2.19, 0.022],
+    [3.49, 1057, 465, 2.02, 0.035],
+    [3.96, 1291, 714, 2.92, -0.018],
+    [4.17, 1328, 719, 2.86, -0.032],
+    [4.67, 1554, 426, 2.11, -0.048],
+    [4.89, 1514, 419, 1.89, -0.027],
+    [5.5, 818, 528, 1.17, 0.012],
+    [5.93, 926, 542, 1.23, 0.009],
+    [6.36, 1092, 533, 1.165, -0.016],
+    [6.87, 960, 542, 0.996, 0],
+    [7.17, 960, 540, 0.974, 0],
+    [7.8, 960, 540, 1.45, -0.053],
+    [8.12, 960, 540, 1.95, 0],
+  ];
+  function lens(t) {
+    let j = keys.findIndex((k) => k[0] > t);
+    if (j === -1) return keys.at(-1).slice(1);
+    if (j === 0) return keys[0].slice(1);
+    let l = keys[Math.max(0, j - 2)],
+      a = keys[j - 1],
+      b = keys[j],
+      r = keys[Math.min(keys.length - 1, j + 1)];
+    let dt = b[0] - a[0],
+      u = (t - a[0]) / dt;
+    return [1, 2, 3, 4].map((i) => {
+      let m = (dt * (b[i] - l[i])) / (b[0] - l[0]),
+        n = (dt * (r[i] - a[i])) / (r[0] - a[0]);
+      return (
+        a[i] +
+        u *
+          (m +
+            u *
+              (3 * (b[i] - a[i]) - 2 * m - n + u * (2 * (a[i] - b[i]) + m + n)))
+      );
+    });
+  }
+  function intro(t) {
+    let flight = ease(t, 0.72, 1.59),
+      scale = 1 + 1.42 * (1 - flight);
+    let x = 960 - 860 * flight,
+      y = 540 - 445 * flight + 62 * sin(flight * PI);
+    let open = ease(t, 0.04, 0.57),
+      spread = 156 * (1 - open);
+    fade(1 - ease(t, 1.46, 1.87), () =>
+      place(x, y, scale, 0, () => {
+        fade(open * (1 - flight) * 0.58, () => {
+          for (let side of [-1, 1]) {
+            let v = side * (10 + spread);
+            line(-312, v, 312, v, ash, 0.55);
+            line(v, -208, v, 208, ash, 0.55);
+          }
+        });
+        for (let k = 0; k < 4; k++) {
+          let u = (PI / 2) * k + PI * 0.25 + 0.46 * (1 - open);
+          let radius = (spread + 5) * 1.414 * (1 - flight);
+          fade(ease(t, 0.03, 0.23), () =>
+            square(cos(u) * radius, sin(u) * radius, 6.2 + 6 * flight),
+          );
+        }
+      }),
+    );
+    let title = ease(t, 1.27, 1.7);
+    fade(title * (1 - ease(t, 2.05, 2.44)), () =>
+      crop(120, 60, 313 * title, 68, 0, () =>
+        type("BRIEF RECEIVED", 126, 105, 28, 1, bone, 0.06, 0),
+      ),
+    );
+    fade(ease(t, 1.51, 1.72) * (1 - ease(t, 2.05, 2.44)), () =>
+      square(100, 95, 12),
+    );
   }
   function label(text, x, y, s = 26, corner = false) {
     let width = text.length * s * 0.66;
@@ -268,7 +361,12 @@ function scene(w, h) {
       cross(-168, y, 5);
       cross(168, y, 5);
     }
-    type("Aa", 0, 93, 254, 0, bone, -0.045);
+    for (let i = 0; i < 2; i++) {
+      let progress = ease(p, i * 0.23, 0.7 + i * 0.23);
+      crop(-168 + i * 183, -112, 183, 206, 0, () =>
+        type("Aa", 0, 93 + 205 * (1 - progress), 254, 0, bone, -0.045),
+      );
+    }
   }
   function layout(p) {
     rect(-155, -116, 310, 232, 12, ash);
@@ -298,8 +396,14 @@ function scene(w, h) {
       }),
     );
   }
-  function texture() {
-    g.drawImage(grain, -145, -112, 290, 224);
+  function texture(p) {
+    for (let i = 0; i < 12; i++) {
+      let v = ease(p, i * 0.025, i * 0.025 + 0.68);
+      if (v > 0)
+        crop(-145 + (i * 290) / 12, -112, 290 / 12 + 0.7, 224, 0, () =>
+          g.drawImage(grain, -145, -112 + (1 - v) * 224, 290, 224),
+        );
+    }
     for (let x of [-151, 151]) for (let y of [-116, 116]) cross(x, y, 9);
   }
   const pieces = [
@@ -312,8 +416,8 @@ function scene(w, h) {
   // The thread is a sequence of cubic curves, sampled by arc length so the
   // dashes travel at a consistent speed across both short and long segments.
   function stitch(t, nodes) {
-    let progress = ease(t, 5, 6.83),
-      tension = ease(t, 6.48, 7.57);
+    let progress = ease(t, 5.22, 6.73),
+      tension = ease(t, 6.61, 7.53);
     let path = [],
       total = 0,
       stops = [];
@@ -382,90 +486,204 @@ function scene(w, h) {
     for (let [x, y, l, s] of stops) if (l <= threshold) square(x, y, 14 * s);
     if (progress < 1) square(tip[0], tip[1], 19);
   }
-  const arrivals = [1.5, 2.19, 2.88, 3.57, 4.26];
-  function assemble(t) {
-    let start = ease(t, 1.38, 2.18),
-      pan = ease(t, 1.9, 4.92),
-      tight = ease(t, 6.78, 7.4);
-    let z = 1 + 0.24 * start * (1 - pan) + 0.026 * tight;
+
+  const arrivals = [1.28, 1.94, 2.59, 3.29, 3.99];
+  function assemble(t, camera) {
+    const [cx, cy, z, r] = camera;
     let nodes = pieces.map(([name, x, y, dx, dy, angle], i) => {
-      let a = clamp((t - arrivals[i]) / 0.67);
-      let slide =
-        (1 - a) ** 4 * (1 + 2.6 * a) -
-        0.012 * exp(-(((a - 0.68) / 0.115) ** 2));
+      let a = clamp((t - arrivals[i]) / 0.92);
+      // Brake before the click and let each piece settle into the next pan.
+      let slide = 1 - ease(a, 0, 0.73) - 0.021 * sin(PI * ease(a, 0.52, 0.99));
       let p = ease(
         t,
-        6.97 + [0, 0.15, 0.33, 0.2, 0.05][i],
-        7.94 + [0.01, 0.025, 0.06, 0.04, 0][i],
+        7.02 + [0, 0.09, 0.14, 0.1, 0.04][i],
+        8.02 + [0, 0.03, 0.04, 0.03, 0][i],
       );
-      let tug = sin(PI * ease(t, 6.62 + 0.04 * i, 7.34)) * 0.052;
-      let s = 1 - p + tug;
-      let X = 960 + (x - 960) * s + dx * slide,
-        Y = 540 + (y - 540) * s + dy * slide;
+      let s = 1 - p,
+        tug = sin(PI * ease(t, 6.65 + i * 0.025, 7.44)) * 0.044;
+      let spin = (i % 2 ? -1 : 1) * 0.17 * sin(PI * p);
+      let vx = (x - 960) * (s + tug),
+        vy = (y - 540) * (s + tug);
+      let X = 960 + vx * cos(spin) - vy * sin(spin) + dx * slide * 0.76;
+      let Y = 540 + vx * sin(spin) + vy * cos(spin) + dy * slide * 0.76;
+      let impact = 0.055 * sin(PI * ease(a, 0.34, 0.91));
       return [
         X,
         Y,
-        1 - p,
-        angle +
-          slide * [-0.38, 0.14, -0.13, -0.18, 0.32][i] +
-          p * (i % 2 ? -0.21 : 0.22),
+        s * (1 + impact),
+        angle + slide * [-0.44, 0.23, -0.17, -0.16, 0.33][i] + spin,
         a,
       ];
     });
-    place(960, 540, z, 0, () => {
-      g.translate(-960 + 206 * start * (1 - pan), -540);
-
-      nodes.forEach(([x, y, s, r, a], i) => {
+    place(960, 540, z, r, () => {
+      g.translate(-cx, -cy);
+      nodes.forEach(([x, y, s, angle, a], i) => {
         if (a <= 0 || s < 0.001) return;
-        let [name, , , , , , draw] = pieces[i];
-        place(x, y, s, r, () => {
-          draw(ease(a, 0.13, 0.95));
-        });
-        fade(ease(a, 0.36, 0.79) * (1 - ease(t, 6.91, 7.4)), () =>
-          place(x, y, s, 0, () => label(name, 0, 176, 26)),
+        const draw = pieces[i][6];
+        let screenX = z * (x - cx),
+          screenY = z * (y - cy);
+        let depth =
+          1 -
+          ease(Math.hypot(screenX / 1040, screenY / 655), 0.48, 1.19) *
+            (1 - ease(t, 4.82, 5.5));
+        let focus = 0.11 + 0.89 * depth;
+        if (i === 3 && t > 7.43) {
+          handoff = [
+            960 + screenX * cos(r) - screenY * sin(r),
+            540 + screenX * sin(r) + screenY * cos(r),
+            z * s * 0.163,
+            r + angle,
+          ];
+          focus *= 1 - ease(t, 7.43, 7.62);
+        }
+        fade(focus, () =>
+          place(x, y, s, angle, () => {
+            if (i === 0 && a === 1) {
+              if (!fan) {
+                fan = createCanvas(1200, 1080);
+                const main = g;
+                g = fan.getContext("2d");
+                g.translate(720, 654);
+                g.scale(3, 3);
+                swatch(1);
+                g = main;
+              }
+              g.drawImage(fan, -240, -218, 400, 360);
+            } else draw(ease(a, 0.22, 0.91));
+          }),
+        );
+        let labelIn = ease(a, 0.4, 0.76);
+        let tagVisible =
+          (1 - ease(Math.abs(screenX), 711, 855)) *
+          (1 - ease(Math.abs(screenY + z * 176), 483, 532)) *
+          depth;
+        fade(tagVisible * labelIn * (1 - ease(t, 6.93, 7.32)), () =>
+          place(x, y + 14 * (1 - labelIn), s, 0, () =>
+            label(pieces[i][0], 0, 176, 26),
+          ),
         );
       });
-      if (t > 5 && t < 7.95)
-        fade(1 - ease(t, 7.68, 7.95), () => stitch(t, nodes));
+      if (t > 5.22 && t < 7.96)
+        fade(1 - ease(t, 7.69, 7.96), () => stitch(t, nodes));
     });
   }
-  function signoff(t) {
-    let p = ease(t, 7.98, 8.59),
-      lift = ease(t, 9.81, 10.89);
-    let y = 540 - 95 * lift;
-    let width = 1130 + 68 * (1 - ease(t, 7.95, 9.52));
-    if (p < 1)
-      fade(1 - ease(t, 8.02, 8.24), () =>
-        square(960, 540, 40 * ease(t, 7.79, 7.97)),
-      );
-    if (p > 0) {
-      if (p >= 1) mark(960, y, width);
-      else
-        parts.forEach((part, i) => {
-          const q = ease(
-            t,
-            7.98 + 0.027 * Math.abs(i - 3),
-            8.46 + 0.041 * Math.abs(i - 3),
-          );
-          if (q < 0.001) return;
-          const [l, , right] = part.getBounds(),
-            mid = (l + right) / 2;
-          const z = width / 9007;
-          place(
-            960 + (mid - 4594.5) * z * Math.pow(p, 0.55),
-            y,
-            z * Math.min(Math.pow(p, 0.55), q),
-            0,
-            () => {
-              g.translate(-mid, 734);
-              g.fillStyle = bone;
-              g.fill(part);
-            },
-          );
+  // Follow the real quadratic curves and anchor handles in the brand file.
+  const handles = fs
+    .readFileSync("../../brand/muzmesh-wordmark-light.svg", "utf8")
+    .match(/ d="([^"]+)/)[1]
+    .split(/(?=M)/)
+    .map((d) => {
+      let points = [],
+        x = 0,
+        y = 0;
+      for (const [, op, values] of d.matchAll(/([MHVLQ])([^A-Z]*)/g)) {
+        let nums = values.trim().split(/\s+/).map(Number),
+          control;
+        if (op === "V") y = nums[0];
+        else if (op === "H") x = nums[0];
+        else if (op === "Q") {
+          control = nums.slice(0, 2);
+          [x, y] = nums.slice(2);
+        } else [x, y] = nums;
+        points.push([x, y, control]);
+      }
+      return points;
+    });
+  let handoff;
+  function resolve(t, y, width) {
+    let expand = ease(t, 7.6, 8.56),
+      pull = ease(t, 8.51, 9.69);
+    const [X, Y, native, rotation] = handoff || [960, 540, 0, 0];
+    let zoom =
+      native * (1 - expand) +
+      ((expand * width) / 9007) * (1 + 3.52 * (1 - pull));
+    let center =
+      4926.84 + 260 * ease(t, 8.03, 8.93) * (1 - pull) - 332.34 * pull;
+    let details = 1 - ease(t, 9.24, 9.96);
+    if (zoom < 0.0001) return;
+    place(
+      960 + (X - 960) * (1 - expand),
+      y + (Y - 540) * (1 - expand),
+      zoom,
+      rotation * (1 - expand),
+      () => {
+        g.translate(-center, 566 + 120 * expand + 48 * pull);
+        fade(details * ease(t, 7.74, 8.22), () => {
+          for (let Y of [-1490, -1132, -876, 0])
+            line(-8000, Y, 17000, Y, graph, 1.5 / zoom);
+          for (let path of parts) {
+            let [left, , right] = path.getBounds();
+            for (let X of [left, right])
+              line(X, -6200, X, 5500, graph, 1.4 / zoom);
+          }
         });
-    }
-    let a = ease(t, 10.5, 11.07),
-      b = ease(t, 10.88, 11.46);
+        parts.forEach((path, i) => {
+          let trace =
+            i === 3
+              ? 1
+              : ease(
+                  t,
+                  7.925 + 0.068 * Math.abs(i - 3),
+                  8.62 + 0.08 * Math.abs(i - 3),
+                );
+          let complete = ease(t, 9.02 + i * 0.083, 9.63 + i * 0.083);
+          if (trace <= 0) return;
+          fade((1 - complete) * (i === 3 ? 1 : ease(t, 8.08, 8.4)), () => {
+            g.lineWidth = (1.6 + 1.3 * expand) / zoom;
+            g.strokeStyle = bone;
+            g.stroke(trace === 1 ? path : new Path2D(path).trim(0, trace));
+          });
+          fade(details * (1 - complete), () =>
+            handles[i].forEach(([x, y, ctl], j) => {
+              let p = ease(
+                trace,
+                (0.85 * j) / handles[i].length,
+                (0.85 * j) / handles[i].length + 0.15,
+              );
+              if (p <= 0) return;
+              if (ctl && j > 0) {
+                let [x0, y0] = handles[i][j - 1];
+                line(
+                  x0,
+                  y0,
+                  x0 + (ctl[0] - x0) * p,
+                  y0 + (ctl[1] - y0) * p,
+                  signal,
+                  1.6 / zoom,
+                );
+                line(
+                  x,
+                  y,
+                  x + (ctl[0] - x) * p,
+                  y + (ctl[1] - y) * p,
+                  signal,
+                  1.6 / zoom,
+                );
+                g.beginPath();
+                g.fillStyle = signal;
+                g.arc(ctl[0], ctl[1], (4 * p) / zoom, 0, tau);
+                g.fill();
+              }
+              square(x, y, ((6 + 6 * expand) * p) / zoom);
+            }),
+          );
+          if (complete > 0)
+            fade(complete, () => {
+              g.fillStyle = bone;
+              g.fill(path);
+            });
+        });
+      },
+    );
+  }
+  function signoff(t) {
+    let lift = ease(t, 9.94, 10.94),
+      y = 540 - 95 * lift;
+    let width = 1130 + 80 * (1 - ease(t, 9.4, 11.64));
+    if (t < 10.14) resolve(t, y, width);
+    else mark(960, y, width);
+    let a = ease(t, 10.46, 11.14),
+      b = ease(t, 10.81, 11.59);
     let size = 58;
     let run = (str) =>
       (font.layout(str).advanceWidth * size) / font.unitsPerEm -
@@ -475,43 +693,50 @@ function scene(w, h) {
       gap = 13;
     let start = 960 - (run(first) + gap + run(second) + 10) / 2;
     fade(a, () =>
-      type(first, start, 724 + 22 * (1 - a), size, 0, "#BDBDB8", -0.03, 0),
+      crop(start - 10, 640, run(first) + 14, 100, 0, () =>
+        type(first, start, 724 + 63 * (1 - a), size, 0, "#BDBDB8", -0.03, 0),
+      ),
     );
-    fade(b, () => {
-      type(
-        second,
-        start + run(first) + gap,
-        724 + 22 * (1 - b),
-        size,
-        0,
-        bone,
-        -0.03,
-        0,
-      );
-      type(
-        ".",
-        start + run(first) + gap + run(second) - 1.74,
-        724 + 22 * (1 - b),
-        size,
-        0,
-        signal,
-        0,
-        0,
-      );
-    });
+    fade(b, () =>
+      crop(start + run(first) + 4, 640, run(second) + 40, 100, 0, () => {
+        type(
+          second,
+          start + run(first) + gap,
+          724 + 63 * (1 - b),
+          size,
+          0,
+          bone,
+          -0.03,
+          0,
+        );
+        type(
+          ".",
+          start + run(first) + gap + run(second) - 1.74,
+          724 + 63 * (1 - b),
+          size,
+          0,
+          signal,
+          0,
+          0,
+        );
+      }),
+    );
   }
   return (t) => {
     g.save();
     g.scale(w / 1920, h / 1080);
     box(0, 0, 1920, 1080, black);
-    if (t < 8.2) {
-      bench(t);
-      fade(ease(t, 0.46, 0.73) * (1 - ease(t, 6.8, 7.23)), () =>
-        label("BRIEF RECEIVED", 100, 104, 28, true),
-      );
-      if (t >= 1.5 && t < 8) assemble(t);
+
+    handoff = null;
+    if (t < 8.1) {
+      const camera = lens(t);
+      bench(t, camera);
+      if (t >= 1.28 && t < 8.04)
+        fade(1 - ease(t, 7.68, 7.99), () => assemble(t, camera));
+      if (t < 5.4) intro(t);
     }
-    if (t > 7.79) fade(1 - ease(t, 13.35, 13.96), () => signoff(t));
+    if (t > 7.43)
+      fade(ease(t, 7.43, 7.62) * (1 - ease(t, 13.35, 13.96)), () => signoff(t));
     g.restore();
     return c;
   };
@@ -528,8 +753,8 @@ async function main() {
       board = createCanvas(1440, 1620),
       ctx = board.getContext("2d");
     [
-      0.64, 1.4, 1.97, 2.69, 3.36, 4.03, 4.93, 5.75, 6.16, 6.85, 7.37, 7.58,
-      7.75, 8.19, 8.85, 10.73, 11.6, 13.62,
+      1.96, 2.66, 3.33, 4.03, 4.73, 5.53, 6.16, 6.85, 7.44, 7.6, 7.74, 7.84, 8,
+      8.33, 8.82, 9.37, 9.73, 11.54,
     ].forEach((t, i) =>
       ctx.drawImage(small(t), 480 * (i % 3), 270 * Math.floor(i / 3)),
     );
@@ -539,7 +764,9 @@ async function main() {
     );
     return;
   }
-  for (let duration of [14, 10]) await render(draw, duration);
+  for (let duration of [14, 10])
+    if (!process.env.CUT || Number(process.env.CUT) === duration)
+      await render(draw, duration);
 }
 main();
 // Keep the pitch and the short tails of each tactile event intact in both edits.
@@ -616,9 +843,37 @@ function score(duration) {
       pan,
     );
   }
+  // Short directional rushes under the camera. Each lives below its landing.
+  for (const [i, at] of [
+    1.72, 2.4, 3.04, 3.74, 4.46, 5.33, 7.9, 8.94, 9.48,
+  ].entries()) {
+    let low = 0,
+      mid = 0;
+    const amount = [0.31, 0.22, 0.21, 0.26, 0.22, 0.43, 0.44, 0.35, 0.23][i];
+    layer(
+      at - 0.39,
+      0.8 * ratio,
+      (u) => {
+        let r = rand() - 0.5,
+          q = u / ratio;
+        low += 0.009 * (r - low);
+        mid += (0.042 + 0.042 * q) * (r - mid);
+        return (mid - low) * amount * exp(-(((q - 0.39) / 0.147) ** 2));
+      },
+      sin(i * 1.2) * 0.5,
+    );
+  }
+  [8.42, 8.57, 8.69, 8.78, 9.37, 9.46, 9.55, 9.64, 9.73, 9.82, 9.91].forEach(
+    (t, i) => click(t, 0.15, (i - 5) * 0.12, 2 + (i % 4)),
+  );
   click(0.61, 0.49, -0.38, 6);
   for (let i = 0; i < 5; i++)
-    click(1.5 + 0.69 * i + 0.446, 1.04, (i - 2) * 0.39, [1, 5, 3, 8, 4][i]);
+    click(
+      [1.84, 2.5, 3.15, 3.85, 4.55][i],
+      1.04,
+      (i - 2) * 0.39,
+      [1, 5, 3, 8, 4][i],
+    );
   [
     5.07, 5.58, 5.99, 6.36, 6.68, 6.94, 7.16, 7.35, 7.51, 7.65, 7.77, 7.87,
   ].forEach((t, i) => click(t, 0.29 + i * 0.026, sin(i * 1.17) * 0.65, i));
@@ -675,9 +930,30 @@ async function render(draw, duration) {
   const { once } = require("node:events"),
     done = once(encoder, "close");
   encoder.stdio[3].end(score(duration));
+  // Temporal sampling over a fraction of the frame interval, without blending
+  // neighbouring output frames. Leave held typography completely sharp.
+  const exposure = createCanvas(1920, 1080),
+    ctx = exposure.getContext("2d");
+  const dt = 14 / (60 * duration);
   for (let i = 0; i < duration * 60; i++) {
-    if (!encoder.stdin.write(draw((i * 14) / (60 * duration)).data()))
-      await once(encoder.stdin, "drain");
+    let t = i * dt;
+    const samples =
+      t < 1.35 ? 3 : t < 5.6 ? 5 : t < 7.05 ? 2 : t < 9.76 ? 4 : 1;
+    const shutter = duration === 14 ? 0.46 : 0.37;
+    let frame;
+    if (samples === 1) frame = draw(t);
+    else {
+      for (let j = 0; j < samples; j++) {
+        ctx.globalAlpha = 1 / (j + 1);
+        const instant = Math.max(
+          0,
+          t + dt * shutter * ((j + 0.5) / samples - 0.5),
+        );
+        ctx.drawImage(draw(instant), 0, 0);
+      }
+      frame = exposure;
+    }
+    if (!encoder.stdin.write(frame.data())) await once(encoder.stdin, "drain");
   }
   encoder.stdin.end();
   const [code] = await done;
