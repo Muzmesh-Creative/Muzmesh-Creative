@@ -185,6 +185,18 @@ Approved 10 Dec 2026. The lit curve becomes a **horizon**, and the signatures we
 - Editable sources are the `.html` files beside each reference; `horizon.py` and `paper.py` regenerate them.
 - Profile files already approved (copper curtain banners) stay in use until someone asks for new ones.
 
+### From type to identity · 10-second intro
+
+Selected 13 Dec 2026 for the MuzMesh intro only. The concept is approved. The [motion study](https://muzmesh-sunrise-intro.vercel.app/type-to-identity.mp4) is a draft for timing and sound review.
+
+- **0–2 seconds.** Type the name and cut between type specimens. Use JetBrains Mono for the typing sample and Inter Tight for the weight and italic studies. These are working samples within the film.
+- **2–4 seconds.** Separate the seven letters against baseline and spacing guides. Resolve to the original bone wordmark with its exact spacing.
+- **4–6 seconds.** Show black, bone and signal orange as physical swatches. Keep the orange confined to its sample and use dark type on it.
+- **6–8 seconds.** Pull back from the Sunrise website layout into the existing Horizon campaign layouts. Keep their light and texture inside the artwork.
+- **8–10 seconds.** Collapse the layouts and hold the unaltered wordmark on black.
+
+Keep the type experiments, separated paths and moving guides within this sequence. All other logo, typography and colour rules stand. Editable reference and exports live in `docs/assets/brand/type-to-identity.*` alongside the earlier Sunrise draft.
+
 ### How the brand evolves
 
 1. **Spot** something new that works.
