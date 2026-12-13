@@ -185,17 +185,17 @@ Approved 10 Dec 2026. The lit curve becomes a **horizon**, and the signatures we
 - Editable sources are the `.html` files beside each reference; `horizon.py` and `paper.py` regenerate them.
 - Profile files already approved (copper curtain banners) stay in use until someone asks for new ones.
 
-### From type to identity · 10-second intro
+### Identity in motion · 10-second intro
 
-Selected 13 Dec 2026 for the MuzMesh intro only. The concept is approved. The [motion study](https://muzmesh-sunrise-intro.vercel.app/type-to-identity.mp4) is a draft for timing and sound review.
+On 13 Dec 2026 the studio selected a combination of the type study and the nine-tile brand grid for the MuzMesh intro. The [current film](https://muzmesh-sunrise-intro.vercel.app/) is a draft. The selection covers the direction only.
 
-- **0–2 seconds.** Type the name and cut between type specimens. Use JetBrains Mono for the typing sample and Inter Tight for the weight and italic studies. These are working samples within the film.
-- **2–4 seconds.** Separate the seven letters against baseline and spacing guides. Resolve to the original bone wordmark with its exact spacing.
-- **4–6 seconds.** Show black, bone and signal orange as physical swatches. Keep the orange confined to its sample and use dark type on it.
-- **6–8 seconds.** Pull back from the Sunrise website layout into the existing Horizon campaign layouts. Keep their light and texture inside the artwork.
-- **8–10 seconds.** Collapse the layouts and hold the unaltered wordmark on black.
+- **0–2 seconds.** The signal square becomes a typing cursor. Set the name in JetBrains Mono, then cut between Inter Tight weights and italic. Keep the film free of sales copy.
+- **2–4 seconds.** Move into the first lowercase m. Use fine construction guides and signal squares at its anchor points, then pull back to the original bone SVG wordmark with its exact spacing.
+- **4–6 seconds.** Reveal three rows of three tiles around the wordmark. Pair a card and cap with a type specimen, the letter study and laptop with the wordmark, then show the palette, stationery and phone. Use the existing black, bone, signal and ash swatches.
+- **6–8 seconds.** Match the position of the wordmark across material changes. Keep the print texture, side light and neutral shadows in the product photography. Use the ink wordmark on paper. Compose the screen designs separately from the blank mockups.
+- **8–10 seconds.** Pull back from the digital layouts and settle the unchanged wordmark above the Sunrise edge. Keep copper light on the horizon and off the letters.
 
-Keep the type experiments, separated paths and moving guides within this sequence. All other logo, typography and colour rules stand. Editable reference and exports live in `docs/assets/brand/type-to-identity.*` alongside the earlier Sunrise draft.
+The cursor, type studies, construction marks and grid belong to this intro. Retain the normal logo rules everywhere else. The generated product scenes are mockups only. Use the exact wordmark paths for the imprints. Studio references in `docs/assets/brand/` include `identity-in-motion.cjs`, `identity-materials@2x.png` and the earlier `type-to-identity.mp4` study.
 
 ### How the brand evolves
 
