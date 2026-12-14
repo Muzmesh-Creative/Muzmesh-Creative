@@ -16,27 +16,31 @@ h1{{font-weight:500;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}}.
 .bar b{{width:11px;height:11px;border-radius:50%;background:#2C2C35;display:block}}.bar span{{margin-left:12px;font-family:"JetBrains Mono",monospace;font-size:22px;color:#BDBDB8}}
 .win img{{display:block;width:100%;object-fit:cover;object-position:top}}
 .row{{display:flex;justify-content:space-between;align-items:baseline;padding:30px 0;border-top:2px solid #2C2C35}}</style></head><body>'''
-def page(n,dim,bright,sub=None,bg=None,bgtop=0,extra='',size=100,top=200,subgap=48,right=None,stop=False,label='3 free websites'):
+# Grid: label y=86 · headline y=200 at 100px · content y=560 · footer y=1288
+SIZE,TOP,CONTENT=100,200,560
+def page(n,dim,bright,sub=None,bg=None,bgtop=0,extra='',stop=False,label='3 free websites',note=None):
     b=f'<img class="bg" src="{H}{bg}" alt="" style="top:{bgtop}px">' if bg else ''
-    r=f'<div class="a mono" style="right:86px;bottom:74px;font-size:22px;color:#BDBDB8">{right or f"{n:02d} / 08"}</div>'
-    s=f'<p class="sub" style="margin-top:{subgap}px;max-width:820px">{sub}</p>' if sub else ''
+    r=f'<div class="a mono" style="right:86px;bottom:74px;font-size:22px;color:#BDBDB8">{n:02d} / 08</div>'
+    s=f'<p class="sub" style="max-width:820px">{sub}</p>' if sub else ''
+    nt=f'<p class="mono" style="margin-top:36px;font-size:22px;color:#BDBDB8">{note}</p>' if note else ''
+    if s or nt: extra=f'<div class="a" data-content style="left:86px;top:{CONTENT}px;width:908px">{s}{nt}</div>'+extra
     return head.format(n=n)+b+f'''
 <div class="a mono" style="left:86px;top:86px;font-size:26px"><span class="sq"></span>{label}</div>
-<div class="a" style="left:82px;top:{top}px;width:910px"><h1 style="font-size:{size}px"><span class="dim">{dim}</span>{bright}{'<i>.</i>' if stop else ''}</h1>{s}</div>{extra}
+<div class="a" data-head style="left:82px;top:{TOP}px;width:910px"><h1 style="font-size:{SIZE}px"><span class="dim">{dim}</span>{bright}{'<i>.</i>' if stop else ''}</h1></div>{extra}
 <div class="a" style="left:86px;bottom:62px;width:165px">{wm}</div>{r}</body></html>'''
 def win(f,u,a,h):return f'<div class="win"><div class="bar"><b></b><b></b><b></b><span>{u}</span></div><img src="shots/{f}.png" alt="{a}" style="height:{h}px"></div>'
+DOTS='<div class="a" aria-hidden="true" style="left:86px;top:770px;width:908px;height:420px;background-image:radial-gradient(#2C2C35 3.5px,transparent 3.5px);background-size:30px 30px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000000 35%,#000000 55%,transparent)"></div>'
 S={}
-S[1]=page(1,'Free websites','for 3 small businesses.','Here’s why, and what’s included.',bg='4-pass-bg.png',top=190,size=108,right='No card · No monthly fee')
-S[2]=page(2,'Why free?','We need 3 real examples.','We’re launching a new service. In return: honest feedback, and a short review only if you’re happy.',size=108)
-proof=f'<div class="a" style="left:86px;top:430px;width:908px">{win("belcanto","belcanto.co.nz","Belcanto website",330)}<div style="display:flex;gap:22px;margin-top:22px"><div style="flex:1">{win("deskspace","deskspace.com.au","Deskspace website",200)}</div><div style="flex:1">{win("fishingchaos","fishingchaos.com","Fishing Chaos website",200)}</div></div></div>'
-S[3]=page(3,'Not sure who we are?','Sites our team has built.',extra=proof,top=180,size=80)
-S[4]=page(4,'A customer looked you up.','Then they called someone else.',size=108)
+S[1]=page(1,'Free websites','for 3 businesses.','For small businesses. Here’s why we’re doing it, and exactly what’s included.',bg='4-pass-bg.png',note='No card · No monthly fee')
+S[2]=page(2,'Why free?','We need 3 examples.','We’re launching a new service. In return: honest feedback, and a short review only if you’re happy.',extra=DOTS)
+proof=f'<div class="a" data-content style="left:86px;top:{CONTENT}px;width:908px">{win("belcanto","belcanto.co.nz","Belcanto website",300)}<div style="display:flex;gap:24px;margin-top:24px"><div style="flex:1">{win("deskspace","deskspace.com.au","Deskspace website",170)}</div><div style="flex:1">{win("fishingchaos","fishingchaos.com","Fishing Chaos website",170)}</div></div></div>'
+S[3]=page(3,'Real work.','Built by our team.',extra=proof)
+S[4]=page(4,'They looked you up.','Then went elsewhere.','It happens every day, and you never hear about it.',extra=DOTS)
 gaps=''.join(f'<div class="row"><span style="font-size:44px;letter-spacing:-.02em">{t}</span><span class="mono" style="font-size:22px;color:#77777C">0{k}</span></div>' for k,t in enumerate(['What you do','Who you are','What it costs','How to reach you'],1))
-S[5]=page(5,'Why?','They couldn’t find:',extra=f'<div class="a" style="left:86px;top:520px;width:908px">{gaps}</div>',size=108)
-S[6]=page(6,'One clear page','answers all four.','You look trusted, and easy to call.',size=108)
+S[5]=page(5,'Why?','They couldn’t find:',extra=f'<div class="a" data-content style="left:86px;top:{CONTENT}px;width:908px">{gaps}<div style="border-top:2px solid #2C2C35"></div></div>')
+S[6]=page(6,'One clear page','answers all four.','You look trusted, and easy to call.',extra=DOTS)
 rows=[('Free · normally $500','Logo, website, social pages and all the words.'),('You pay','Your own domain and hosting. We tell you the cost first.'),('Monthly','Nothing for these 3.')]
-card='<div class="a" style="left:86px;top:430px;width:908px;background:#F3F0E8;color:#1D1D1F;border-radius:28px;overflow:hidden"><div class="mono" style="background:#F2580F;color:#0E0E10;display:flex;justify-content:space-between;padding:24px 40px;font-size:24px"><span>MuzMesh</span><span>3 free websites</span></div><div style="padding:8px 40px 34px">'+''.join(f'<div style="padding:28px 0;border-bottom:2px solid #D9D4C7"><div class="mono" style="font-size:22px;color:#595857">{k}</div><div style="margin-top:10px;font-size:40px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance">{v}</div></div>' for k,v in rows)+'<div class="mono" style="margin-top:28px;font-size:22px;color:#595857">Ready in 5 working days · All in writing</div></div></div>'
-S[7]=page(7,'The deal,','in plain words.',extra=card,top=180,size=96)
-S[8]=page(8,'Want one?','Tell us what your business does',sub='Comment by [date]. We’ll pick 3 and reply here. No card needed.',bg='3-thread-bg.png',bgtop=420,size=100,stop=True,
- extra='<div class="a mono" style="left:86px;top:690px;font-size:22px;color:#BDBDB8">[Your name] · MuzMesh Creative · AI-assisted, built on brand</div>')
+card=f'<div class="a" data-content style="left:86px;top:{CONTENT}px;width:908px;background:#F3F0E8;color:#1D1D1F;border-radius:28px;overflow:hidden"><div class="mono" style="background:#F2580F;color:#0E0E10;display:flex;justify-content:space-between;padding:24px 40px;font-size:24px"><span>MuzMesh</span><span>3 free websites</span></div><div style="padding:4px 40px 32px">'+''.join(f'<div style="padding:24px 0;border-bottom:2px solid #D9D4C7"><div class="mono" style="font-size:22px;color:#595857">{k}</div><div style="margin-top:8px;font-size:36px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance">{v}</div></div>' for k,v in rows)+'<div class="mono" style="margin-top:26px;font-size:22px;color:#595857">Ready in 5 working days · All in writing</div></div></div>'
+S[7]=page(7,'The deal,','in plain words.',extra=card)
+S[8]=page(8,'Want one?','Tell us below',sub='Comment what your business does by [date]. We’ll pick 3 and reply here. No card needed.',bg='3-thread-bg.png',bgtop=430,stop=True,note='[Your name] · MuzMesh Creative · AI-assisted, built on brand')
 for n,s in S.items(): open(f'slide-{n}.html','w').write(s)
