@@ -26,7 +26,7 @@ WHAT YOU PAY: only your own domain and hosting. We tell you the cost first.
 MONTHLY: none for these 3. Want us to look after it later? $200 a month, only if you ask.
 WHAT WE ASK: honest feedback, and a short review only if you're happy.
 
-Our work: Belcanto, Deskspace, Fishing Chaos.
+Our work: belcanto.co.nz, deskspace.com.au, fishingchaos.com
 
 Want one? Comment what your business does by Sunday 21 December. We'll pick 3 and reply here. That's all it takes.
 
