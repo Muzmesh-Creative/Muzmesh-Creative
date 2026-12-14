@@ -13,7 +13,7 @@ Deadline on slide 8: Sunday 21 December. Signed by MuzMesh Creative.
 5. Black slide. Headline: "Why? They couldn't find:" A numbered list: 01 What you do, 02 Who you are, 03 What it costs, 04 How to reach you.
 6. Black slide. Headline: "One clear page answers all four." Below: "You look trusted, and easy to call."
 7. Black slide with a cream card titled "3 free websites". Rows: Free, normally $500: logo, website, social pages and all the words. You pay: your own domain and hosting, we tell you the cost first. Monthly: nothing for these 3. Card footer: "Ready in 5 working days. All in writing."
-8. Black slide with a glowing copper curve. Headline: "Want one? Tell us below." Below: "Comment what your business does by Sunday 21 December. We'll pick 3 and reply here. That's all it takes." Signed: "MuzMesh Creative, AI-assisted, built on brand."
+8. Black slide with a glowing copper curve. Headline: "Want one? Tell us below." Below: "Comment what your business does by Sunday 21 December. We'll pick 3 and reply here. That's all it takes." Signed: "muzmeshcreative.com, AI-assisted, built on brand."
 
 ## Caption (Instagram and Facebook)
 
@@ -29,6 +29,8 @@ WHAT WE ASK: honest feedback, and a short review only if you're happy.
 Our work: belcanto.co.nz, deskspace.com.au, fishingchaos.com
 
 Want one? Comment what your business does by Sunday 21 December. We'll pick 3 and reply here. That's all it takes.
+
+More about us: muzmeshcreative.com (on Instagram: link in bio)
 
 MuzMesh Creative. AI-assisted, built on brand.
 
@@ -66,4 +68,4 @@ Example set: #smallbusinessuk #newbusinessuk #smallbusinessowner #localbusinessu
 
 `fb-single.png` / `fb-single@2x.png` (source `fb-single.html`, generator `fb-single.py`): one 1080x1350 image that sums up the offer, for Facebook groups where single images reach further than a multi-photo grid. Use the same caption.
 
-Alt text: Black image. Headline: "Free websites for 3 businesses." Label: "Why free? We need 3 examples." A cream card titled "What you get, ready in 5 working days": Free, normally $500: logo, website, social pages and all the words. You pay: your own domain and hosting, we tell you the cost first. Monthly: nothing for these 3. Below: "How to join: comment what your business does by Sunday 21 December. We'll pick 3 and reply." Footer: "Free to enter. AI-assisted, built on brand." MuzMesh logo bottom left.
+Alt text: Black image. Headline: "Free websites for 3 businesses." Label: "Why free? We need 3 examples." A cream card titled "What you get, ready in 5 working days": Free, normally $500: logo, website, social pages and all the words. You pay: your own domain and hosting, we tell you the cost first. Monthly: nothing for these 3. Below: "How to join: comment what your business does by Sunday 21 December. We'll pick 3 and reply." Footer: "muzmeshcreative.com. Free to enter." MuzMesh logo bottom left.
