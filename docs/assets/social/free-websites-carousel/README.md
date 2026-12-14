@@ -6,14 +6,14 @@ Deadline on slide 8: Sunday 21 December. Signed by MuzMesh Creative.
 
 ## Alt text (paste into Instagram "Advanced settings > Accessibility" and Facebook "Edit alt text", one per image)
 
-1. Black slide with a copper light curtain. Headline: "Free websites for 3 businesses." Below: "For small businesses. Here's why we're doing it, and exactly what's included." Small line: "No card. No monthly fee." MuzMesh logo bottom left.
+1. Black slide with a copper light curtain. Headline: "Free websites for 3 businesses." Below: "For small businesses. Here's why we're doing it, and exactly what's included." Small line: "Free to enter. No monthly fee." MuzMesh logo bottom left.
 2. Black slide. Headline: "Why free? We need 3 examples." Below: "We're launching a new service. In return: honest feedback, and a short review only if you're happy."
 3. Black slide. Headline: "Real work. Built by our team." Three screenshots of websites the team built: Belcanto, a restaurant, large on top; Deskspace and Fishing Chaos side by side below.
 4. Black slide. Headline: "They looked you up. Then went elsewhere." Below: "It happens every day, and you never hear about it."
 5. Black slide. Headline: "Why? They couldn't find:" A numbered list: 01 What you do, 02 Who you are, 03 What it costs, 04 How to reach you.
 6. Black slide. Headline: "One clear page answers all four." Below: "You look trusted, and easy to call."
 7. Black slide with a cream card titled "3 free websites". Rows: Free, normally $500: logo, website, social pages and all the words. You pay: your own domain and hosting, we tell you the cost first. Monthly: nothing for these 3. Card footer: "Ready in 5 working days. All in writing."
-8. Black slide with a glowing copper curve. Headline: "Want one? Tell us below." Below: "Comment what your business does by Sunday 21 December. We'll pick 3 and reply here. No card needed." Signed: "MuzMesh Creative, AI-assisted, built on brand."
+8. Black slide with a glowing copper curve. Headline: "Want one? Tell us below." Below: "Comment what your business does by Sunday 21 December. We'll pick 3 and reply here. That's all it takes." Signed: "MuzMesh Creative, AI-assisted, built on brand."
 
 ## Caption (Instagram and Facebook)
 
@@ -28,7 +28,7 @@ WHAT WE ASK: honest feedback, and a short review only if you're happy.
 
 Our work: Belcanto, Deskspace, Fishing Chaos.
 
-Want one? Comment what your business does by Sunday 21 December. We'll pick 3 and reply here. No card needed.
+Want one? Comment what your business does by Sunday 21 December. We'll pick 3 and reply here. That's all it takes.
 
 MuzMesh Creative. AI-assisted, built on brand.
 
@@ -66,4 +66,4 @@ Example set: #smallbusinessuk #newbusinessuk #smallbusinessowner #localbusinessu
 
 `fb-single.png` / `fb-single@2x.png` (source `fb-single.html`, generator `fb-single.py`): one 1080x1350 image that sums up the offer, for Facebook groups where single images reach further than a multi-photo grid. Use the same caption.
 
-Alt text: Black image. Headline: "Free websites for 3 businesses." Label: "Why free? We need 3 examples." A cream card titled "What you get, ready in 5 working days": Free, normally $500: logo, website, social pages and all the words. You pay: your own domain and hosting, we tell you the cost first. Monthly: nothing for these 3. Below: "How to join: comment what your business does by Sunday 21 December. We'll pick 3 and reply." Footer: "No card. AI-assisted, built on brand." MuzMesh logo bottom left.
+Alt text: Black image. Headline: "Free websites for 3 businesses." Label: "Why free? We need 3 examples." A cream card titled "What you get, ready in 5 working days": Free, normally $500: logo, website, social pages and all the words. You pay: your own domain and hosting, we tell you the cost first. Monthly: nothing for these 3. Below: "How to join: comment what your business does by Sunday 21 December. We'll pick 3 and reply." Footer: "Free to enter. AI-assisted, built on brand." MuzMesh logo bottom left.
