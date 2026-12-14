@@ -31,3 +31,33 @@ Our work: Belcanto, Deskspace, Fishing Chaos.
 Want one? Comment what your business does by Sunday 21 December. We'll pick 3 and reply here. No card needed.
 
 MuzMesh Creative. AI-assisted, built on brand.
+
+## Instagram outreach kit
+
+### Hashtags (pick 8, mix sizes; put after a blank line at the end of the caption, and add a location tag)
+
+- Broad: #smallbusinessuk #ukbusiness #supportsmallbusiness #shoplocal
+- Mid: #newbusinessuk #ukstartup #smallbusinessowner #tradesmanuk #localbusinessuk
+- Niche: #[city]business #[city]smallbusiness #shoplocal[city] #[city]trades
+- Ours: #muzmeshcreative
+
+Example set: #smallbusinessuk #newbusinessuk #smallbusinessowner #localbusinessuk #tradesmanuk #manchesterbusiness #shoplocalmanchester #muzmeshcreative
+
+### Comments on their posts (no offer, just start a conversation)
+
+1. Finished job or product (pick): "The before and after on that kitchen is a big jump. How long did the tiling take?"
+2. Launch or new opening: "Congrats on opening the second van. Was it demand from one area that pushed you to expand?"
+3. Behind the scenes: "Didn't know you make every batch by hand. What's the hardest part to get right?"
+
+### DMs (only after they reply or engage)
+
+1. After they reply to a comment (pick): "Thanks for answering about the tiling. Where do most of your new customers find you at the moment, word of mouth or online?"
+2. After a follow-back or like: "Saw you started the business this year, congrats. What's been the hardest part of getting the word out?"
+3. Only once they show interest in a website: "We're giving 3 small businesses a free website this month, logo and words included, to build examples. Want me to send the details?"
+
+### Rules for the sender
+
+- New account: post 3 to 6 times before DMing. Stay under about 20 to 30 DMs and 100 follows a day in the first month.
+- Engage 10 accounts a day: follow, like 2 posts, leave 1 real comment.
+- Vary every message; no copy-paste. No links or prices in DMs until asked.
+- Reply to carousel comments within the hour. Note every entry so it can be added to the sales records.
