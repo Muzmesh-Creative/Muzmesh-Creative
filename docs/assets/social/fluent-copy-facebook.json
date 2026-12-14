@@ -1,0 +1,13 @@
+{
+  "layout": "list",
+  "label": "GOOD COPY ANSWERS",
+  "setup": "Four questions before",
+  "payoff": "the first draft.",
+  "items": [
+    "Who is this for?",
+    "What problem does it solve?",
+    "Why should anyone believe it?",
+    "What should happen next?"
+  ],
+  "question": "WHICH ONE IS HARDEST?"
+}

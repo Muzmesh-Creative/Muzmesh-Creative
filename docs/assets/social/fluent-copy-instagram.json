@@ -1,0 +1,8 @@
+{
+  "layout": "callouts",
+  "label": "COPY THAT CONNECTS",
+  "setup": "Fluent is not",
+  "payoff": "specific.",
+  "points": ["Audience", "Problem", "Proof", "Next step"],
+  "question": "WHAT WOULD YOU FIX FIRST?"
+}
