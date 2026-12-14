@@ -1,0 +1,9 @@
+{
+  "layout": "choice",
+  "label": "THE COPY TEST",
+  "setup": "Impressive is not the same as",
+  "payoff": "clear.",
+  "a": "Polished",
+  "b": "Specific",
+  "question": "WHICH ONE WINS?"
+}

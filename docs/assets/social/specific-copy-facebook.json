@@ -1,0 +1,13 @@
+{
+  "layout": "list",
+  "label": "BEFORE YOU PUBLISH",
+  "setup": "Four questions make",
+  "payoff": "copy useful.",
+  "items": [
+    "Who is this for?",
+    "What problem does it solve?",
+    "Why does it matter?",
+    "What happens next?"
+  ],
+  "question": "WHICH ONE IS HARDEST?"
+}

@@ -1,0 +1,8 @@
+{
+  "layout": "callouts",
+  "label": "COPY THAT CONNECTS",
+  "setup": "Say less.",
+  "payoff": "Mean more.",
+  "points": ["Audience", "Problem", "Value", "Next step"],
+  "question": "WHAT WOULD YOU CLARIFY FIRST?"
+}
