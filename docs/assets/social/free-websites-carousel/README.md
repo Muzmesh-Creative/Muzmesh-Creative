@@ -61,3 +61,9 @@ Example set: #smallbusinessuk #newbusinessuk #smallbusinessowner #localbusinessu
 - Engage 10 accounts a day: follow, like 2 posts, leave 1 real comment.
 - Vary every message; no copy-paste. No links or prices in DMs until asked.
 - Reply to carousel comments within the hour. Note every entry so it can be added to the sales records.
+
+## Facebook single image
+
+`fb-single.png` / `fb-single@2x.png` (source `fb-single.html`, generator `fb-single.py`): one 1080x1350 image that sums up the offer, for Facebook groups where single images reach further than a multi-photo grid. Use the same caption.
+
+Alt text: Black image. Headline: "Free websites for 3 businesses." Label: "Why free? We need 3 examples." A cream card titled "What you get, ready in 5 working days": Free, normally $500: logo, website, social pages and all the words. You pay: your own domain and hosting, we tell you the cost first. Monthly: nothing for these 3. Below: "How to join: comment what your business does by Sunday 21 December. We'll pick 3 and reply." Footer: "No card. AI-assisted, built on brand." MuzMesh logo bottom left.

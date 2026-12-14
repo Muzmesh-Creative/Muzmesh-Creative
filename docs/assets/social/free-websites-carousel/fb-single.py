@@ -1,0 +1,8 @@
+# Facebook single-image version of the 3 free websites carousel (brand v2).
+src=open('build.py').read().split('S={}')[0]; exec(src)
+rows=[('Free · normally $500','Logo, website, social pages and all the words.'),('You pay','Your own domain and hosting. We tell you the cost first.'),('Monthly','Nothing for these 3.')]
+card='<div class="a" style="left:86px;top:480px;width:908px;background:#F3F0E8;color:#1D1D1F;border-radius:28px;overflow:hidden"><div class="mono" style="background:#F2580F;color:#0E0E10;display:flex;justify-content:space-between;padding:22px 40px;font-size:22px"><span>What you get</span><span>Ready in 5 working days</span></div><div style="padding:0 40px 8px">'+''.join(f'<div style="padding:24px 0;{"border-bottom:2px solid #D9D4C7" if i<2 else ""}"><div class="mono" style="font-size:22px;color:#595857">{k}</div><div style="margin-top:8px;font-size:34px;line-height:1.25;letter-spacing:-.02em">{v}</div></div>' for i,(k,v) in enumerate(rows))+'</div></div>'
+join='<div class="a" style="left:86px;top:1040px;width:908px"><p class="mono" style="font-size:22px;color:#77777C"><span class="sq"></span>How to join</p><p class="sub" style="margin-top:14px;font-size:36px;color:#F4F4F1">Comment what your business does by Sunday&nbsp;21&nbsp;December. We’ll pick 3 and reply.</p></div>'
+h=page(1,'Free websites','for 3 businesses',extra=card+join,stop=True,label='Why free? We need 3 examples')
+h=h.replace('<div class="a mono" style="right:86px;bottom:74px;font-size:22px;color:#BDBDB8">01 / 08</div>','<div class="a mono" style="right:86px;bottom:74px;font-size:22px;color:#BDBDB8">No card · AI-assisted, built on brand</div>').replace('slide 1 of 8','Facebook single image')
+open('fb-single.html','w').write(h)
