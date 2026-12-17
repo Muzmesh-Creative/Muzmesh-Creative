@@ -1,5 +1,6 @@
 interface ImportMetaEnv {
   readonly PUBLIC_LEAD_ENDPOINT?: string;
+  readonly PUBLIC_CF_ANALYTICS_TOKEN?: string;
   readonly PUBLIC_BOOKING_URL?: string;
   // Traffic tools (see src/components/Tracking.astro); empty = off
   readonly PUBLIC_GA_ID?: string;

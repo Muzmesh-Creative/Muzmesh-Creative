@@ -1,0 +1,2 @@
+# Same as vercel.json redirects (Cloudflare reads this file; Vercel ignores it).
+/v2  /  301
