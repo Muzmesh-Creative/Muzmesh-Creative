@@ -8,12 +8,16 @@ const gaId = import.meta.env.PUBLIC_GA_ID; // Google Analytics 4, "G-XXXXXXX"
 const clarityId = import.meta.env.PUBLIC_CLARITY_ID; // Microsoft Clarity project ID
 const googleVerify = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION; // Search Console HTML tag content
 const bingVerify = import.meta.env.PUBLIC_BING_SITE_VERIFICATION; // Bing Webmaster msvalidate.01 content
+const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN; // Cloudflare Web Analytics token (Cloudflare hosting only)
+const onVercel = !!process.env.VERCEL; // Vercel's script only exists on Vercel; elsewhere it 404s
 ---
 
 {googleVerify && <meta name="google-site-verification" content={googleVerify} />}
 {bingVerify && <meta name="msvalidate.01" content={bingVerify} />}
 
-<Analytics />
+{onVercel && <Analytics />}
+
+{cfToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
 
 {gaId && (
   <>

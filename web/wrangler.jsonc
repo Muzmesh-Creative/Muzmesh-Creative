@@ -1,0 +1,22 @@
+// Cloudflare Workers config for muzmeshcreative.com (static Astro build + a
+// tiny Worker for the /studio single-page app). Vercel keeps working from the
+// same repo: it ignores this file, public/_headers and public/_redirects.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "muzmesh-creative",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // Custom domains are attached later, after approval; workers.dev is the preview URL.
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Matches Vercel's cleanUrls + trailingSlash:false: /contact serves contact.html, /contact/ -> /contact.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only the Studio SPA needs code; everything else is served straight from the edge.
+    "run_worker_first": ["/studio", "/studio/*"]
+  },
+  "observability": { "enabled": true }
+}
