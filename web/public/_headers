@@ -2,3 +2,6 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 # Pages and everything else: always revalidate (same as Vercel's default).
+# Same HTTPS policy Vercel applied before the move (2 years, no subdomains, no preload).
+/*
+  Strict-Transport-Security: max-age=63072000
