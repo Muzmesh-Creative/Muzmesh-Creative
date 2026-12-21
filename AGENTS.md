@@ -61,3 +61,13 @@ Reference implementation: the [Outreach Inbox demo](https://muzmesh-outreach-inb
   `docs/brand/ai/BRAND.md`, or `origin/claude/project-thread-0a6298` if that
   file is missing on this branch.
 - Never commit secrets, private client files or lead data.
+
+## Universal Prompt Enhancer v3 (project-wide)
+
+Applies to every prompt in `Muzmesh-Creative` and its worktrees (including agents reading `CLAUDE.md`, which imports this file).
+
+- Follow [`docs/prompt-enhancer/PROMPT-ENHANCER-v3.md`](docs/prompt-enhancer/PROMPT-ENHANCER-v3.md) as standing instructions for intake, adaptive execution levels (1–5), resource budgets (A–D), working directions (A–D), verification loops, visual-first communication, and proportional token/cost reporting.
+- **Default to recommended settings:** When the user does not mention prompt settings (e.g., `prompt setting`, `prompt settings`, `setting`, `settings`, `prompt options`, `show prompt`, `pick level`), **auto-proceed immediately** using the recommended smallest suitable configuration instead of pausing for a briefing. Briefly note the configuration code used (e.g., `Ran as 2-B-B`).
+- **When to show the 3-step briefing:** Show the selection briefing and wait for confirmation only when the user explicitly asks for prompt settings/options, or when the task involves destructive, external, financial, or other consequential actions requiring explicit approval.
+- Honor explicit configuration codes (e.g., `3-B-C`), `use recommended settings`, and `prompt only` without re-asking.
+- Never let this workflow override MuzMesh-specific rules (Brand v2, Supabase context, GitHub assets, approval boundaries, or safety constraints).
