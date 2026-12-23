@@ -52,7 +52,7 @@ Full detail (exact limits, what is not included, homepage copy): [positioning.md
 
 **Price (decided 30 Oct 2026): $500 one-time setup + $200/month, everything included.** Setup paid upfront.
 
-**Promise: "Get AI-ready in 5 days."** 5 business days from when we have payment, logo, copy draft and account access. Prove it on 1-2 real clients before putting it on the site; until then say "in about a week". Retainer starts the month after launch, 3-month minimum `[CONFIRM]`.
+**Promise: "Get AI-ready in 5 days."** 5 business days from when we have payment, logo, copy draft and account access. Prove it on 1-2 real clients before putting it on the site; until then say "in about a week". Retainer starts the month after launch, with no minimum term: cancel any time with 30 days' notice.
 
 | $500 setup | $200/month |
 |---|---|
@@ -174,7 +174,7 @@ Start date `[CONFIRM]`. Weeks count from that date.
 | Risk | What we do about it |
 |---|---|
 | $500 + $200 is low for this much work | Written monthly limits, reuse our own design system and starters, track hours on the first 3 clients and reprice before client 4 if needed. |
-| AI startups pivot, run out of money or churn fast | Setup paid upfront, 3-month minimum, clients own their accounts so handover is clean. |
+| AI startups pivot, run out of money or churn fast | Setup paid upfront, 30 days' notice on the monthly plan, clients own their accounts so handover is clean. |
 | Little AI-startup proof besides Topklik | Lead with Topklik. Offer a lower price to the first 3 clients in exchange for a case study with real numbers. |
 | Rebuild loses Google rankings | Redirect every URL, test on preview, keep Webflow 2+ weeks, watch Search Console. |
 | Site is not where clients come from today | Use the site as the place we send Upwork/Contra/referral leads to close them, not only as a traffic source. Track source on every enquiry. |

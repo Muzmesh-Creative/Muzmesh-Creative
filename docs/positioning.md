@@ -278,7 +278,7 @@ Based in Pakistan, working with founders in `[CONFIRM: US, UK, EU, UAE?]`.
 - **Who owns the site and accounts?** You do. Hosting, domain, CMS and CRM are on your accounts.
 - **What do you need from us?** Your logo, product screenshots, a rough draft of your copy, and access to your accounts. The 5 days start when we have these.
 - **Is it really 5 days?** 5 business days from when we have your content, with one round of changes before launch and one after.
-- **Can we cancel?** After the first 3 months, any time with 30 days' notice. Your site keeps working.
+- **Can we cancel?** Any time, with 30 days' notice. There is no minimum term. You keep the site, logo, copy and accounts.
 - **What if we need more pages or an app?** We quote it separately.
 
 ### Final CTA
@@ -427,7 +427,7 @@ Do not carry these over to the new site:
 Ask one or two at a time. Answers update this doc.
 
 1. Exact skills, names and roles of Friend 1 and Friend 2.
-2. Setup paid 100% upfront or 50/50? And the 3-month minimum: keep it?
+2. Setup paid 100% upfront or 50/50?
 3. The `[CONFIRM]` limits in section 3: sections per page, edit hours, posts per month, platforms.
 4. Default stack for client builds: Sanity + Astro or Sanity + Next.js? Analytics: GA4 or PostHog? CRM: HubSpot free?
 5. Keep a partner commission, and how much?
