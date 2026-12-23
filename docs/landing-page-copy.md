@@ -228,7 +228,7 @@ Note: two cards side by side on desktop, stacked on mobile. Prices exactly as wr
 
 **Label:** AI Starter Kit monthly
 **Price:** $200 / month
-**Price note:** starts the month after launch. `[CONFIRM: 3-month minimum]`, then cancel any time with 30 days' notice.
+**Price note:** starts the month after launch. No minimum term: cancel any time with 30 days' notice.
 
 **Includes:**
 - Up to `[CONFIRM: 2 hours]` of site edits a month
@@ -314,7 +314,7 @@ Sanity for the CMS, `[CONFIRM: Astro or Next.js]` for the site, `[CONFIRM: GA4 o
 Site edits and updates, up to `[CONFIRM: 8]` social posts a month on your 2 platforms, support with a reply within 2 business days, and a one-page monthly report. Unused hours and posts don't roll over.
 
 **Can we cancel?**
-`[CONFIRM: After the first 3 months]`, any time with 30 days' notice. Your site and accounts keep working because they're yours.
+Any time, with 30 days' notice. There is no minimum term. Your site and accounts keep working because they're yours.
 
 **How does the referral discount work?**
 Refer another AI startup while you're on the retainer. Once they pay their $500 setup, you get 40% off your next monthly bill. One discount per bill, and extra referrals carry over.
@@ -349,7 +349,7 @@ Note: the help options are multi-select chips. Default "all of it" to selected, 
 
 **Small print under the button:** You'll get a calendar link straight away and a one-page proposal for **[startup name]** the same day. If we're not the right fit, we'll tell you. $500 to set up, $200 a month. No long contracts.
 
-Note: the small print updates live with the startup name as they type. If the field is empty, show "your startup". "No long contracts" depends on the `[CONFIRM: 3-month minimum]`. If the minimum stays, change it to "3-month minimum, then month to month."
+Note: the small print updates live with the startup name as they type. If the field is empty, show "your startup".
 
 **Confirmation message (after submit):**
 
@@ -420,6 +420,6 @@ MuzMesh Creative is a small studio that launches AI startups online with its AI 
 ## Open items before this copy goes live
 
 1. All `[CONFIRM]` limits from positioning.md section 3 (sections, hours, posts, platforms, tools).
-2. Setup payment (100% upfront or 50/50) and whether the 3-month minimum stays. This changes the pricing card, FAQ and final CTA small print.
+2. Setup payment (100% upfront or 50/50). This changes the pricing card, FAQ and final CTA small print.
 3. A real, client-approved result for the Topklik.ai case study, or remove the result line.
 4. Real contact email and active social profiles for the footer.
